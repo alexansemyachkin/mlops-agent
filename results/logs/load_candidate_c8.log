@@ -1,0 +1,23 @@
+python3 scripts/load.py --config candidate --concurrency 8
+{
+ "run_id": "20261218-183742",
+ "config": "candidate",
+ "config_version": [
+  "candidate@f03286a58f+code.e0d3b076"
+ ],
+ "concurrency": 8,
+ "requests": 30,
+ "success": 30,
+ "errors": 0,
+ "status_counts": {
+  "completed": 30
+ },
+ "ttft_client_ms_p50": 836,
+ "ttft_client_ms_p95": 1365,
+ "total_client_ms_p50": 1886,
+ "total_client_ms_p95": 6804,
+ "throughput_rps": 2.188,
+ "wall_s": 13.7,
+ "tokens_out_mean": 128.3,
+ "note": "warmup=4 requests excluded; n=30 -> p95 is close to max, high uncertainty"
+}

@@ -1,0 +1,25 @@
+Fri Dec 18 18:02:15 UTC 2026
+docker compose up -d postgres qdrant domain
+ Container nimbus-hw3-postgres-1  Running
+ Container nimbus-hw3-qdrant-1  Running
+ Container nimbus-hw3-domain-1  Running
+docker compose run --rm --no-deps -e LLM_BASE_URL=http://127.0.0.1:9/v1 -e OTEL_EXPORTER_OTLP_ENDPOINT= app python -m pytest -q tests
+.......................                                                  [100%]
+=============================== warnings summary ===============================
+tests/test_app.py::test_tool_validation
+  /usr/local/lib/python3.12/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+tests/test_app.py::test_tool_validation
+  /usr/local/lib/python3.12/site-packages/uvicorn/protocols/websockets/websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+    from websockets.server import WebSocketServerProtocol
+
+tests/test_app.py::test_vector_store_down
+  /usr/local/lib/python3.12/site-packages/qdrant_client/qdrant_remote.py:290: UserWarning: Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check.
+    show_warning(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+23 passed, 3 warnings in 46.06s
+/usr/local/lib/python3.12/site-packages/qdrant_client/qdrant_client.py:169: RuntimeWarning: Unable to close http connection. Connection was interrupted on the server side
+
+[exited with code 0]

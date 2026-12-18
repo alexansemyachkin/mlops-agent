@@ -1,0 +1,138 @@
+# Стенд ДЗ3: агент поддержки NimbusDesk.
+# Профиль gpu добавляет локальную LLM (vLLM). Без него укажите внешний OpenAI-совместимый API в .env.
+name: nimbus-hw3
+
+services:
+  postgres:
+    image: postgres:16.11-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: app
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d app"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  qdrant:
+    image: qdrant/qdrant:v1.18.0
+    restart: unless-stopped
+    volumes:
+      - qdrant_data:/qdrant/storage
+    ports:
+      - "127.0.0.1:6333:6333"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # учебный HTTP-сервис предметной области (аккаунты, статусы, обращения)
+  domain:
+    build:
+      context: .
+      dockerfile: domain/Dockerfile
+    image: nimbus-hw3-domain:1.0
+    restart: unless-stopped
+    environment:
+      DOMAIN_SERVICE_TOKEN: ${DOMAIN_SERVICE_TOKEN}
+      LOST_WRITE_SLEEP: "6"
+    volumes:
+      - domain_data:/var/lib/domain
+    ports:
+      - "127.0.0.1:8100:8100"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # просмотр трасс (OpenTelemetry -> Jaeger, хранение на диске через badger)
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    restart: unless-stopped
+    user: root
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+      SPAN_STORAGE_TYPE: badger
+      BADGER_EPHEMERAL: "false"
+      BADGER_DIRECTORY_VALUE: /badger/data
+      BADGER_DIRECTORY_KEY: /badger/key
+    volumes:
+      - jaeger_data:/badger
+    ports:
+      - "127.0.0.1:16686:16686"
+
+  app:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    image: nimbus-hw3-app:1.0
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/app
+      QDRANT_URL: http://qdrant:6333
+      DOMAIN_URL: http://domain:8100
+      DOMAIN_SERVICE_TOKEN: ${DOMAIN_SERVICE_TOKEN}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://vllm:8000/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-local}
+      LLM_MODEL: ${LLM_MODEL:-}
+      APP_CONFIG: ${APP_CONFIG:-baseline}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+      TOKEN_ALICE: ${TOKEN_ALICE}
+      TOKEN_ANTON: ${TOKEN_ANTON}
+      TOKEN_OLGA: ${TOKEN_OLGA}
+      TOKEN_BORIS: ${TOKEN_BORIS}
+    volumes:
+      - models_cache:/models
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_healthy}
+      domain: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 15s
+      retries: 20
+
+  # локальная LLM: требуется NVIDIA GPU >= 16 GB VRAM (проверено на RTX 3090 24 GB)
+  vllm:
+    profiles: ["gpu"]
+    image: vllm/vllm-openai:v0.33.0
+    restart: unless-stopped
+    command:
+      - --model=Qwen/Qwen2.5-14B-Instruct-AWQ
+      - --served-model-name=qwen2.5-14b-instruct
+      - --max-model-len=16384
+      - --gpu-memory-utilization=0.88
+      - --enable-auto-tool-choice
+      - --tool-call-parser=hermes
+      - --max-num-seqs=16
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+    ports:
+      - "127.0.0.1:8001:8000"
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  pg_data:
+  qdrant_data:
+  domain_data:
+  jaeger_data:
+  models_cache:
+  hf_cache:

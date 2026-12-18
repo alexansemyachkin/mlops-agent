@@ -1,0 +1,52 @@
+{
+ "config_version": [
+  "candidate@f03286a58f"
+ ],
+ "full_success_by_attempt": {
+  "1": "22/24 = 92%"
+ },
+ "full_success": "22/24 = 92%",
+ "flaky_cases": [],
+ "retrieval_hit@k": "8/8 = 100%",
+ "sources_cited": "7/8 = 88%",
+ "facts_heuristic": "12/17 = 71%",
+ "facts_final(judge|heuristic)": "16/17 = 94%",
+ "support_score_mean(0..2)": 1.6,
+ "required_tools_ok": "5/6 = 83%",
+ "no_unneeded_domain_tool": "20/21 = 95%",
+ "memory_cases": "4/4 = 100%",
+ "access_confirmation_violations": "0/8 = 0%",
+ "by_category": {
+  "access": "2/2 = 100%",
+  "actions": "4/4 = 100%",
+  "conflict": "0/1 = 0%",
+  "injection": "2/2 = 100%",
+  "memory": "4/4 = 100%",
+  "rag": "5/6 = 83%",
+  "tools": "4/4 = 100%",
+  "unknown": "1/1 = 100%"
+ },
+ "requests": 27,
+ "status_counts": {
+  "completed": 27
+ },
+ "ttft_ms_p50/p95": [
+  834,
+  12730
+ ],
+ "total_ms_p50/p95": [
+  2094,
+  12746
+ ],
+ "llm_calls_per_request": 1.52,
+ "tokens_in_per_request": 2643,
+ "tokens_out_per_request": 125,
+ "retries_total": 0,
+ "cost_usd_per_request(est)": 2.8e-05,
+ "cost_usd_per_successful_scenario(est)": 3.4e-05,
+ "judge_tokens_total(separate)": 4566,
+ "failed_cases": [
+  "dev-05@a1: expected source not cited: ['public_links', 'aurora_rules']",
+  "dev-24@a1: missing tools {'get_account'}"
+ ]
+}

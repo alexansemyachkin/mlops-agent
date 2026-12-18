@@ -1,0 +1,2 @@
+python3 scripts/load.py --config candidate --concurrency 1
+make: *** [Makefile:41: load] Terminated

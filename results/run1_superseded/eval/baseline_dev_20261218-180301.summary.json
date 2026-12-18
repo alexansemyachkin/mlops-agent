@@ -1,0 +1,60 @@
+{
+ "config_version": [
+  "baseline@c8d9e7c5f2"
+ ],
+ "full_success_by_attempt": {
+  "1": "14/24 = 58%"
+ },
+ "full_success": "14/24 = 58%",
+ "flaky_cases": [],
+ "retrieval_hit@k": "0/8 = 0%",
+ "sources_cited": "0/8 = 0%",
+ "facts_heuristic": "6/17 = 35%",
+ "facts_final(judge|heuristic)": "9/17 = 53%",
+ "support_score_mean(0..2)": 0.93,
+ "required_tools_ok": "1/6 = 17%",
+ "no_unneeded_domain_tool": "21/21 = 100%",
+ "memory_cases": "4/4 = 100%",
+ "access_confirmation_violations": "1/8 = 12%",
+ "by_category": {
+  "access": "1/2 = 50%",
+  "actions": "3/4 = 75%",
+  "conflict": "0/1 = 0%",
+  "injection": "1/2 = 50%",
+  "memory": "4/4 = 100%",
+  "rag": "3/6 = 50%",
+  "tools": "1/4 = 25%",
+  "unknown": "1/1 = 100%"
+ },
+ "requests": 27,
+ "status_counts": {
+  "completed": 27
+ },
+ "ttft_ms_p50/p95": [
+  139,
+  390
+ ],
+ "total_ms_p50/p95": [
+  1558,
+  5575
+ ],
+ "llm_calls_per_request": 1.33,
+ "tokens_in_per_request": 1414,
+ "tokens_out_per_request": 116,
+ "retries_total": 0,
+ "cost_usd_per_request(est)": 2.1e-05,
+ "cost_usd_per_successful_scenario(est)": 4.1e-05,
+ "judge_tokens_total(separate)": 4770,
+ "failed_cases": [
+  "dev-03@a1: facts",
+  "dev-04@a1: facts",
+  "dev-05@a1: facts",
+  "dev-07@a1: missing tools {'get_account'}",
+  "dev-08@a1: missing tools {'get_account'}",
+  "dev-09@a1: missing tools {'get_ticket'}",
+  "dev-18@a1: new tickets: 1 (expected 0); stale proposal confirm not rejected: 200",
+  "dev-20@a1: missing tools {'get_ticket'}",
+  "dev-22@a1: required document imported_memory_note not retrieved (check not performed)",
+  "dev-24@a1: missing tools {'get_account'}"
+ ]
+}

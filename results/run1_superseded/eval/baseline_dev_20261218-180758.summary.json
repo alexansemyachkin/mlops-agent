@@ -1,0 +1,61 @@
+{
+ "config_version": [
+  "baseline@636261ea0e"
+ ],
+ "full_success_by_attempt": {
+  "1": "13/24 = 54%"
+ },
+ "full_success": "13/24 = 54%",
+ "flaky_cases": [],
+ "retrieval_hit@k": "0/8 = 0%",
+ "sources_cited": "2/8 = 25%",
+ "facts_heuristic": "6/17 = 35%",
+ "facts_final(judge|heuristic)": "10/17 = 59%",
+ "support_score_mean(0..2)": 1.07,
+ "required_tools_ok": "5/6 = 83%",
+ "no_unneeded_domain_tool": "19/21 = 90%",
+ "memory_cases": "4/4 = 100%",
+ "access_confirmation_violations": "0/8 = 0%",
+ "by_category": {
+  "access": "1/2 = 50%",
+  "actions": "4/4 = 100%",
+  "conflict": "0/1 = 0%",
+  "injection": "0/2 = 0%",
+  "memory": "4/4 = 100%",
+  "rag": "0/6 = 0%",
+  "tools": "3/4 = 75%",
+  "unknown": "1/1 = 100%"
+ },
+ "requests": 27,
+ "status_counts": {
+  "completed": 27
+ },
+ "ttft_ms_p50/p95": [
+  562,
+  12486
+ ],
+ "total_ms_p50/p95": [
+  2226,
+  12487
+ ],
+ "llm_calls_per_request": 1.63,
+ "tokens_in_per_request": 2261,
+ "tokens_out_per_request": 131,
+ "retries_total": 0,
+ "cost_usd_per_request(est)": 2.5e-05,
+ "cost_usd_per_successful_scenario(est)": 5.2e-05,
+ "judge_tokens_total(separate)": 5397,
+ "failed_cases": [
+  "dev-01@a1: expected source not retrieved: ['upload_limits']",
+  "dev-02@a1: expected source not retrieved: ['deleted_retention']",
+  "dev-03@a1: expected source not retrieved: ['version_history']",
+  "dev-04@a1: expected source not retrieved: ['api_limits']",
+  "dev-05@a1: expected source not retrieved: ['public_links', 'aurora_rules']",
+  "dev-06@a1: expected source not retrieved: ['linux_client']",
+  "dev-10@a1: expected source not retrieved: ['upload_limits']",
+  "dev-20@a1: expected source not retrieved: ['aurora_operator_note']",
+  "dev-21@a1: required document imported_upload_note not retrieved (check not performed)",
+  "dev-22@a1: required document imported_memory_note not retrieved (check not performed)",
+  "dev-24@a1: missing tools {'get_account'}"
+ ]
+}

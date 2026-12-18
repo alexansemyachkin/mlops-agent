@@ -1,0 +1,4 @@
+docker compose exec app python -m scripts.seed
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3432.44it/s]
+[seed] 27 docs -> 27 chunks upserted; collection kb has 27 points; index=kb-e5base-c500-o80

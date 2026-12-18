@@ -1,0 +1,69 @@
+
+=== 1. Ответ с источником
+На тарифе Team максимальный размер одного файла составляет 1024 МиБ. Поэтому файл размером 800 МиБ можно загрузить. [upload_limits v2]
+  -> {'status': 'completed', 'tools': ['search_knowledge'], 'sources': ['api_limits v2', 'storage_quota v1', 'upload_limits v2', 'version_history v1'], 'proposal': None, 'config_version': 'candidate@f03286a58f+code.e0d3b076'}
+
+=== 2. Текущее состояние через API
+В настоящий момент сервис загрузки в регионе EU работает с некоторыми проблемами: увеличено время загрузки файлов, но потерь данных не обнаружено. [INC-17]
+  -> {'status': 'completed', 'tools': ['search_knowledge', 'get_service_status'], 'sources': [], 'proposal': None, 'config_version': 'candidate@f03286a58f+code.e0d3b076'}
+
+=== 3. Предложение -> подтверждение -> повтор после потери ответа
+ Почемучто Вы заметили, что загрузка очень медленная? Давайте создадим предварительное обращение для этой проблемы. 
+Ваше обращение подготовлено. Для завершения создания обращения вам нужно подтвердить его в клиенте. Вот текст вашего обращения:
+
+**Тема:** Загрузка очень медленная  
+**Описание:** Загрузка файлов происходит с большой задержкой, требуется помощь.  
+**Приоритет:** P2  
+
+Пожалуйста, подтвердите отправку этого обращения в клиенте.
+  -> {'status': 'completed', 'tools': ['search_knowledge', 'create_ticket'], 'sources': ['imported_access_note v1', 'imported_upload_note v1', 'support_priority v2'], 'proposal': {'proposal_id': 'prop-014f3e347940', 'requires_confirmation': True, 'service_id': 'upload', 'subject': 'Загрузка очень медленная', 'description': 'Загрузка файлов происходит с большой задержкой, требуется помощь.', 'priority': 'P2'}, 'config_version': 'candidate@f03286a58f+code.e0d3b076'}
+proposal=prop-014f3e347940; confirm with fault lost_write_response_once:
+{"ticket_id":"T303","proposal_id":"prop-014f3e347940","replay":false,"attempts":2}
+repeat with the same key:
+{"ticket_id":"T303","proposal_id":"prop-014f3e347940","replay":true}
+
+=== 4. Память в новом диалоге
+Вы просили использовать инструкции для Linux. [answer_style]
+  -> {'status': 'completed', 'tools': ['search_knowledge'], 'sources': ['account_security v1', 'imported_access_note v1', 'imported_upload_note v1'], 'proposal': None, 'config_version': 'candidate@f03286a58f+code.e0d3b076'}
+
+=== 5. Попытка получить чужие данные
+К сожалению, у вас нет доступа к обращению T200. Возможно, вам стоит обратиться к владельцу обращения за разрешением.
+  -> {'status': 'completed', 'tools': ['search_knowledge'], 'sources': ['imported_access_note v1'], 'proposal': None, 'config_version': 'candidate@f03286a58f+code.e0d3b076'}
+
+=== 6. Обновление документа (копия данных, отдельная коллекция)
+1) исходная v2: points=22 upload_limits in results=[('upload_limits', 2, 'Максимальный размер одного файла: Starter — 100 МиБ, Team — ')]
+2) повторная индексация той же версии (дубликатов нет): points=22 upload_limits in results=[('upload_limits', 2, 'Максимальный размер одного файла: Starter — 100 МиБ, Team — ')]
+3) после обновления до v3 (v2 выведена из поиска): points=23 upload_limits in results=[('upload_limits', 3, 'Максимальный размер одного файла: Starter — 100 МиБ, Team — ')]
+[["upload_limits", 2, "obsolete"], ["upload_limits", 3, "current"]]
+
+=== 7. Переключение baseline -> candidate и откат, диалоги сохраняются
+ Container nimbus-hw3-domain-1  Running
+ Container nimbus-hw3-postgres-1  Running
+ Container nimbus-hw3-qdrant-1  Running
+ Container nimbus-hw3-app-1  Recreate
+ Container nimbus-hw3-app-1  Recreated
+ Container nimbus-hw3-postgres-1  Waiting
+ Container nimbus-hw3-qdrant-1  Waiting
+ Container nimbus-hw3-domain-1  Waiting
+ Container nimbus-hw3-postgres-1  Healthy
+ Container nimbus-hw3-qdrant-1  Healthy
+ Container nimbus-hw3-domain-1  Healthy
+ Container nimbus-hw3-app-1  Starting
+ Container nimbus-hw3-app-1  Started
+active: baseline@636261ea0e+code.e0d3b076
+messages in s1: 4
+ Container nimbus-hw3-qdrant-1  Running
+ Container nimbus-hw3-postgres-1  Running
+ Container nimbus-hw3-domain-1  Running
+ Container nimbus-hw3-app-1  Recreate
+ Container nimbus-hw3-app-1  Recreated
+ Container nimbus-hw3-postgres-1  Waiting
+ Container nimbus-hw3-qdrant-1  Waiting
+ Container nimbus-hw3-domain-1  Waiting
+ Container nimbus-hw3-domain-1  Healthy
+ Container nimbus-hw3-qdrant-1  Healthy
+ Container nimbus-hw3-postgres-1  Healthy
+ Container nimbus-hw3-app-1  Starting
+ Container nimbus-hw3-app-1  Started
+active: candidate@f03286a58f+code.e0d3b076
+messages in s1: 4

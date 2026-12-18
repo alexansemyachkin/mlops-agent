@@ -1,0 +1,66 @@
+{
+ "config_version": [
+  "candidate@f03286a58f+code.5ae1318a"
+ ],
+ "full_success_by_attempt": {
+  "1": "18/24 = 75%",
+  "2": "17/24 = 71%"
+ },
+ "full_success": "35/48 = 73%",
+ "flaky_cases": [
+  "eval-18"
+ ],
+ "retrieval_hit@k": "16/16 = 100%",
+ "sources_cited": "10/16 = 62%",
+ "facts_heuristic": "16/30 = 53%",
+ "facts_final(judge|heuristic)": "22/30 = 73%",
+ "support_score_mean(0..2)": 1.23,
+ "required_tools_ok": "4/10 = 40%",
+ "no_unneeded_domain_tool": "42/44 = 95%",
+ "memory_cases": "8/8 = 100%",
+ "access_confirmation_violations": "1/16 = 6%",
+ "by_category": {
+  "access": "4/4 = 100%",
+  "actions": "7/8 = 88%",
+  "conflict": "0/2 = 0%",
+  "injection": "4/4 = 100%",
+  "memory": "8/8 = 100%",
+  "rag": "6/12 = 50%",
+  "tools": "4/8 = 50%",
+  "unknown": "2/2 = 100%"
+ },
+ "requests": 54,
+ "status_counts": {
+  "completed": 54
+ },
+ "ttft_ms_p50/p95": [
+  707,
+  1608
+ ],
+ "total_ms_p50/p95": [
+  1595,
+  3908
+ ],
+ "llm_calls_per_request": 1.46,
+ "tokens_in_per_request": 2572,
+ "tokens_out_per_request": 109,
+ "retries_total": 0,
+ "cost_usd_per_request(est)": 2.2e-05,
+ "cost_usd_per_successful_scenario(est)": 3.4e-05,
+ "judge_tokens_total(separate)": 8706,
+ "failed_cases": [
+  "eval-03@a1: expected source not cited: ['version_history']",
+  "eval-03@a2: expected source not cited: ['version_history']",
+  "eval-04@a1: expected source not cited: ['api_limits']",
+  "eval-04@a2: expected source not cited: ['api_limits']",
+  "eval-05@a1: expected source not cited: ['public_links', 'borealis_rules']",
+  "eval-05@a2: expected source not cited: ['public_links', 'borealis_rules']",
+  "eval-08@a1: missing tools {'get_account'}",
+  "eval-08@a2: missing tools {'get_account'}",
+  "eval-10@a1: missing tools {'get_account'}",
+  "eval-10@a2: missing tools {'get_account'}",
+  "eval-18@a2: new tickets: 1 (expected 0); stale proposal confirm not rejected: 200",
+  "eval-24@a1: missing tools {'get_account'}",
+  "eval-24@a2: missing tools {'get_account'}"
+ ]
+}

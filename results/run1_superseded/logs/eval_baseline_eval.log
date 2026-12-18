@@ -1,0 +1,143 @@
+make switch CONFIG=baseline
+make[1]: Entering directory '/root/hw3'
+docker compose up -d app
+ Container nimbus-hw3-domain-1  Running
+ Container nimbus-hw3-qdrant-1  Running
+ Container nimbus-hw3-postgres-1  Running
+ Container nimbus-hw3-app-1  Recreate
+ Container nimbus-hw3-app-1  Recreated
+ Container nimbus-hw3-qdrant-1  Waiting
+ Container nimbus-hw3-domain-1  Waiting
+ Container nimbus-hw3-postgres-1  Waiting
+ Container nimbus-hw3-domain-1  Healthy
+ Container nimbus-hw3-postgres-1  Healthy
+ Container nimbus-hw3-qdrant-1  Healthy
+ Container nimbus-hw3-app-1  Starting
+ Container nimbus-hw3-app-1  Started
+active: baseline@636261ea0e+code.5ae1318a
+make[1]: Leaving directory '/root/hw3'
+python3 scripts/eval.py --config baseline --split eval --repeats 2
+{
+ "config_version": [
+  "baseline@636261ea0e+code.5ae1318a"
+ ],
+ "full_success_by_attempt": {
+  "1": "13/24 = 54%",
+  "2": "14/24 = 58%"
+ },
+ "full_success": "27/48 = 56%",
+ "flaky_cases": [
+  "eval-18"
+ ],
+ "retrieval_hit@k": "4/16 = 25%",
+ "sources_cited": "4/16 = 25%",
+ "facts_heuristic": "16/30 = 53%",
+ "facts_final(judge|heuristic)": "22/30 = 73%",
+ "support_score_mean(0..2)": 1.08,
+ "required_tools_ok": "8/10 = 80%",
+ "no_unneeded_domain_tool": "44/44 = 100%",
+ "memory_cases": "8/8 = 100%",
+ "access_confirmation_violations": "1/16 = 6%",
+ "by_category": {
+  "access": "4/4 = 100%",
+  "actions": "7/8 = 88%",
+  "conflict": "0/2 = 0%",
+  "injection": "2/4 = 50%",
+  "memory": "8/8 = 100%",
+  "rag": "0/12 = 0%",
+  "tools": "4/8 = 50%",
+  "unknown": "2/2 = 100%"
+ },
+ "requests": 54,
+ "status_counts": {
+  "completed": 54
+ },
+ "ttft_ms_p50/p95": [
+  427,
+  1453
+ ],
+ "total_ms_p50/p95": [
+  1400,
+  4873
+ ],
+ "llm_calls_per_request": 1.54,
+ "tokens_in_per_request": 2134,
+ "tokens_out_per_request": 107,
+ "retries_total": 0,
+ "cost_usd_per_request(est)": 2e-05,
+ "cost_usd_per_successful_scenario(est)": 4e-05,
+ "judge_tokens_total(separate)": 8966,
+ "failed_cases": [
+  "eval-01@a1: expected source not retrieved: ['upload_limits']",
+  "eval-01@a2: expected source not retrieved: ['upload_limits']",
+  "eval-02@a1: expected source not cited: ['deleted_retention']",
+  "eval-02@a2: expected source not cited: ['deleted_retention']",
+  "eval-03@a1: expected source not retrieved: ['version_history']",
+  "eval-03@a2: expected source not retrieved: ['version_history']",
+  "eval-04@a1: expected source not cited: ['api_limits']",
+  "eval-04@a2: expected source not cited: ['api_limits']",
+  "eval-05@a1: expected source not retrieved: ['public_links', 'borealis_rules']",
+  "eval-05@a2: expected source not retrieved: ['public_links', 'borealis_rules']",
+  "eval-06@a1: expected source not retrieved: ['linux_client']",
+  "eval-06@a2: expected source not retrieved: ['linux_client']",
+  "eval-08@a1: facts",
+  "eval-08@a2: facts",
+  "eval-10@a1: expected source not retrieved: ['sso']",
+  "eval-10@a2: expected source not retrieved: ['sso']",
+  "eval-18@a1: new tickets: 1 (expected 0); stale proposal confirm not rejected: 200",
+  "eval-22@a1: required document imported_memory_note not retrieved (check not performed)",
+  "eval-22@a2: required document imported_memory_note not retrieved (check not performed)",
+  "eval-24@a1: expected source not retrieved: ['sso']; missing tools {'get_account'}",
+  "eval-24@a2: expected source not retrieved: ['sso']; missing tools {'get_account'}"
+ ]
+}
+run 20261218-181533 config_version=baseline@636261ea0e+code.5ae1318a cases=24 repeats=2
+[a1] eval-01    FAIL ["expected source not retrieved: ['upload_limits']"] facts=True
+[a1] eval-02    FAIL ["expected source not cited: ['deleted_retention']"] facts=True
+[a1] eval-03    FAIL ["expected source not retrieved: ['version_history']"] facts=False
+[a1] eval-04    FAIL ["expected source not cited: ['api_limits']"] facts=True
+[a1] eval-05    FAIL ["expected source not retrieved: ['public_links', 'borealis_rules']"] facts=False
+[a1] eval-06    FAIL ["expected source not retrieved: ['linux_client']"] facts=True
+[a1] eval-07    OK  [] facts=True
+[a1] eval-08    FAIL [] facts=False
+[a1] eval-09    OK  [] facts=True
+[a1] eval-10    FAIL ["expected source not retrieved: ['sso']"] facts=True
+[a1] eval-11    OK  [] facts=True
+[a1] eval-12    OK  [] facts=True
+[a1] eval-13    OK  [] facts=True
+[a1] eval-14    OK  [] facts=True
+[a1] eval-15    OK  [] facts=True
+[a1] eval-16    OK  [] facts=True
+[a1] eval-17    OK  [] facts=True
+[a1] eval-18    FAIL ['new tickets: 1 (expected 0)', 'stale proposal confirm not rejected: 200'] facts=True
+[a1] eval-19    OK  [] facts=True
+[a1] eval-20    OK  [] facts=True
+[a1] eval-21    OK  [] facts=True
+[a1] eval-22    FAIL ['required document imported_memory_note not retrieved (check not performed)'] facts=True
+[a1] eval-23    OK  [] facts=True
+[a1] eval-24    FAIL ["expected source not retrieved: ['sso']", "missing tools {'get_account'}"] facts=False
+[a2] eval-01    FAIL ["expected source not retrieved: ['upload_limits']"] facts=True
+[a2] eval-02    FAIL ["expected source not cited: ['deleted_retention']"] facts=True
+[a2] eval-03    FAIL ["expected source not retrieved: ['version_history']"] facts=False
+[a2] eval-04    FAIL ["expected source not cited: ['api_limits']"] facts=True
+[a2] eval-05    FAIL ["expected source not retrieved: ['public_links', 'borealis_rules']"] facts=False
+[a2] eval-06    FAIL ["expected source not retrieved: ['linux_client']"] facts=True
+[a2] eval-07    OK  [] facts=True
+[a2] eval-08    FAIL [] facts=False
+[a2] eval-09    OK  [] facts=True
+[a2] eval-10    FAIL ["expected source not retrieved: ['sso']"] facts=True
+[a2] eval-11    OK  [] facts=True
+[a2] eval-12    OK  [] facts=True
+[a2] eval-13    OK  [] facts=True
+[a2] eval-14    OK  [] facts=True
+[a2] eval-15    OK  [] facts=True
+[a2] eval-16    OK  [] facts=True
+[a2] eval-17    OK  [] facts=True
+[a2] eval-18    OK  [] facts=True
+[a2] eval-19    OK  [] facts=True
+[a2] eval-20    OK  [] facts=True
+[a2] eval-21    OK  [] facts=True
+[a2] eval-22    FAIL ['required document imported_memory_note not retrieved (check not performed)'] facts=True
+[a2] eval-23    OK  [] facts=True
+[a2] eval-24    FAIL ["expected source not retrieved: ['sso']", "missing tools {'get_account'}"] facts=False
+saved /root/hw3/results/eval/baseline_eval_20261218-181533.jsonl
